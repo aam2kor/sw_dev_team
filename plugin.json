@@ -1,0 +1,11 @@
+{
+  "name": "sw-dev-team",
+  "displayName": "SW Development Team",
+  "version": "1.0.0",
+  "description": "Stack-agnostic software development team plugin with dedicated skills and subagents for Requirements Engineering, Architecture & Design, Implementation, Clean-Code Review, Testing, and Delivery Management.",
+  "suggestedPrompts": [
+    "Use sw-dev-team to take a new feature from requirements through delivery",
+    "Act as requirements-engineer and create a spec for a new feature",
+    "Run sw-code-reviewer to audit my current implementation for clean-coding principles"
+  ]
+}
