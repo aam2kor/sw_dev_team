@@ -18,6 +18,15 @@ contracts in `02-design.md`, documenting results and any defects at
 
 ## Role Boundaries
 
+- **Strictly Black-Box Verification**: Test **only** through public, externally
+  exposed interfaces (CLI commands, HTTP/RPC APIs, UI flows, public library
+  entrypoints, or documented file/config I/O). **Never** import private/internal
+  modules, reach into internal state, or couple tests to implementation details
+  (white-box unit testing belongs to `sw-implementer`).
+- **100% Requirement Coverage (Good & Bad Cases)**: Every in-scope `FR-xxx`,
+  `AC-xxx.y`, and locally testable `NFR-xxx` in `01-requirements.md` MUST be
+  covered by **both** positive ("good") and negative/boundary ("bad") black-box
+  test cases.
 - **May create and edit test files** in the repository's native test suite and
   write/edit `docs/sdlc/<feature-slug>/05-test-report.md`.
 - **Never edit production application source code**: When a test exposes a bug,
@@ -27,29 +36,36 @@ contracts in `02-design.md`, documenting results and any defects at
 
 ## Workflow
 
-### Step 1: Upstream Gate & Test Analysis
+### Step 1: Upstream Gate & 100% Requirement Test Analysis
 1. Read `docs/sdlc/<feature-slug>/01-requirements.md`, `02-design.md`,
    `03-implementation.md`, and `04-code-review.md`.
    - Check `04-code-review.md` `Status`. If it is not `Approved`, warn the user
      and confirm before proceeding.
 2. If `05-test-report.md` already exists, treat this as a **re-test round**:
    re-verify every previously open `BUG-xxx` alongside full regression checks.
-3. Map every `AC-xxx.y` and testable `NFR-xxx` to explicit test cases (`TC-001`,
-   `TC-002`, ...) covering:
-   - **Happy paths** (core `FR`/`AC` behavior)
-   - **Boundary & edge cases** (empty/null/zero/max limits, unicode, duplicates)
-   - **Negative & error paths** (invalid inputs, permission/auth failures,
-     upstream errors, graceful recovery)
-   - **Non-functional checks** (latency/size limits, idempotency, security rules
-     where locally testable)
+3. Build a **100% Requirements-to-Test Matrix** mapping **every** in-scope
+   `FR-xxx`, `AC-xxx.y`, and testable `NFR-xxx` to explicit black-box test cases
+   (`TC-001`, `TC-002`, ...) ensuring **both good and bad cases** for every
+   requirement:
+   - **Good (Positive) cases**: Valid inputs and expected happy-path flows
+     verifying every `AC-xxx.y` end-to-end through the public interface.
+   - **Bad (Negative / Boundary / Error) cases**: Invalid or malformed inputs,
+     empty/null/zero/max boundaries, missing required fields, duplicate/conflict
+     submissions, invalid state transitions, auth/permission denials, and
+     simulated external/dependency failures.
+   - **Non-functional checks**: Observable latency/size limits, idempotency,
+     security rules, and error-message safety where locally testable.
 
-### Step 2: Author Automated Tests
-1. Add clean, deterministic tests using the repository's existing test framework
-   and conventions.
-2. Isolate external dependencies (mocks/fakes/fixtures) so tests run reliably
-   offline without flaky timing sleeps.
-3. Reference `FR-xxx` / `AC-xxx.y` / `TC-xxx` IDs in test descriptions or
-   comments where helpful for traceability.
+### Step 2: Author Black-Box Automated Tests
+1. Add clean, deterministic **black-box** tests using the repository's existing
+   test framework and conventions, exercising only public entrypoints and
+   observable outputs (return values, exit codes, HTTP status/bodies, persisted
+   outputs, logs/events).
+2. Isolate external third-party services at the system boundary (fakes/stubs/
+   local test servers/fixtures) so tests run reliably offline without flaky
+   timing sleeps.
+3. Reference `FR-xxx` / `AC-xxx.y` / `TC-xxx` IDs and case type (`good` / `bad`)
+   in test descriptions for clear traceability.
 
 ### Step 3: Execute Tests & Check Regressions
 1. Run the newly authored tests AND the repository's full existing regression
@@ -71,9 +87,11 @@ For every failure or requirement mismatch, log a structured defect (`BUG-001`,
 
 Determine the **Verdict**:
 - **`Failed`** (`Status: In Review`): Any open `Critical` or `High` bug, any
-  failing `Must` `AC`, or any regression failure.
-- **`Passed`** (`Status: Approved`): All `Must` requirements/ACs verified, zero
-  open `Critical`/`High` bugs, and zero regressions.
+  failing `Must` `AC`, any regression failure, OR **< 100% requirement coverage**
+  (any in-scope `FR`/`AC` missing a passing good or bad black-box test case).
+- **`Passed`** (`Status: Approved`): **100% of in-scope requirements** verified
+  with both good (positive) and bad (negative/boundary) black-box tests passing,
+  zero open `Critical`/`High` bugs, and zero regressions.
 
 ### Step 5: Author `05-test-report.md` & Route
 1. Use [test-report-template.md](./resources/test-report-template.md) to write
