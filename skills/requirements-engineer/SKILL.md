@@ -31,17 +31,22 @@ testable, stack-agnostic specification at `docs/sdlc/<feature-slug>/01-requireme
    `user-auth`, `export-csv`). Check if `docs/sdlc/<feature-slug>/01-requirements.md`
    already exists (if so, treat this as a revision rather than a blank slate).
 
-### Step 2: Gap Analysis & Adaptive Elicitation
-Evaluate how complete and clear the user's request is:
+### Step 2: Iterative Gap Analysis & Zero-Ambiguity Elicitation
+Evaluate how complete and clear the user's request is, and **keep iterating with
+the user across as many rounds as needed until no ambiguity remains**:
 
 - **If vague or high-level** (missing core user flows, actors, constraints, or scope):
   - Identify the highest-impact unknowns (actors, success criteria, key edge cases,
     out-of-scope boundaries, critical NFRs).
-  - Ask **3 to 6 concise, grouped clarifying questions** before drafting the spec.
+  - Ask **3 to 6 concise, grouped clarifying questions** and wait for answers.
+  - If answers introduce new edge cases or remaining ambiguities, run another
+    focused clarification round before drafting.
 - **If detailed and actionable**:
-  - Proceed directly to drafting v1 of `01-requirements.md`.
-  - Tag any inferred details explicitly with `[ASSUMPTION]` and unresolved items
-    with `[OPEN QUESTION]` in the spec so the user can review them in one pass.
+  - Draft v1 of `01-requirements.md`, tagging any inferred details explicitly
+    with `[ASSUMPTION]` and unresolved items with `[OPEN QUESTION]`, then
+    immediately ask the user to confirm or resolve every tagged item.
+- **Zero-Ambiguity Rule**: Do NOT move the spec to `Approved` while any
+  `[OPEN QUESTION]`, unconfirmed `[ASSUMPTION]`, or vague requirement remains.
 
 ### Step 3: Author `01-requirements.md`
 Use the template in [requirements-template.md](./resources/requirements-template.md)
@@ -79,9 +84,12 @@ Before presenting the specification to the user, verify:
 - [ ] Edge cases, failure modes, and out-of-scope items are explicitly documented.
 - [ ] All `[ASSUMPTION]` and `[OPEN QUESTION]` items are summarized cleanly.
 
-### Step 5: Review & Approval Gate
+### Step 5: Iterative Review & Approval Gate
 1. Present a concise summary of the specification, linking to `docs/sdlc/<feature-slug>/01-requirements.md`.
-2. Highlight any `[ASSUMPTION]` or `[OPEN QUESTION]` items needing confirmation.
-3. Ask the user to approve the requirements. Only update `Status` to `Approved`
-   once the user explicitly confirms; then note that the spec is ready for handoff
-   to **SW Designer (`sw-designer`)**.
+2. Highlight any remaining `[ASSUMPTION]` or `[OPEN QUESTION]` items needing confirmation.
+3. **Iterate on feedback**: Whenever the user requests changes, answers questions,
+   or introduces new constraints, update `01-requirements.md`, re-run Step 4
+   Self-Check, and present the updated revision. Repeat until **zero** open
+   questions or unconfirmed assumptions remain.
+4. Only update `Status` to `Approved` once the user explicitly confirms; then
+   note that the spec is ready for handoff to **SW Designer (`sw-designer`)**.

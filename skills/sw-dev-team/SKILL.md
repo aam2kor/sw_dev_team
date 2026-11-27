@@ -36,19 +36,28 @@ artifacts under `docs/sdlc/<feature-slug>/`.
 ### Step 1: Phase 1 — Requirements (`requirements-engineer`)
 1. Invoke subagent `requirements-engineer` with the user's goal, workspace path,
    and `<feature-slug>`.
-2. If the subagent returns clarifying questions, relay them to the user and
-   resume the same subagent via `send_message` with the answers.
-3. Once `01-requirements.md` is drafted, present the summary + file link to the
-   user and **wait for explicit approval** (updating `Status: Approved` before
-   moving to Phase 2).
+2. **Iterative Clarification Loop**: Whenever the subagent returns clarifying
+   questions, `[ASSUMPTION]`s, or `[OPEN QUESTION]`s, relay them to the user and
+   resume the **same** subagent via `send_message` with the user's answers.
+   Repeat for as many rounds as needed until zero ambiguities or open questions
+   remain.
+3. Once `01-requirements.md` is complete, present the summary + file link to the
+   user. If the user requests revisions, send them back to `requirements-engineer`
+   via `send_message`. **Wait for explicit user approval** (and ensure `Status`
+   is updated to `Approved`) before moving to Phase 2.
 
 ### Step 2: Phase 2 — Architecture & Design (`sw-designer`)
 1. Invoke subagent `sw-designer` pointing to `docs/sdlc/<feature-slug>/01-requirements.md`.
-2. If the subagent surfaces a high-impact ADR trade-off, consult the user and
-   resume it via `send_message`.
-3. Once `02-design.md` is drafted, present the architecture summary + file link
-   to the user and **wait for explicit approval** (updating `Status: Approved`
-   before moving to Phase 3).
+2. **Design Options Loop (Stage 1)**: Relay the 2–3 architecture/design options
+   (with trade-offs and recommendation) proposed by `sw-designer` to the user.
+   Send the user's choice, hybrid direction, or follow-up questions back to the
+   **same** `sw-designer` subagent via `send_message` until the user confirms
+   the architectural direction.
+3. **Detailed Design Loop (Stage 2)**: Once `sw-designer` drafts `02-design.md`
+   for the chosen direction, present the architecture summary, ADRs, and
+   implementation plan + file link to the user. Iterate via `send_message` on
+   any requested refinements and **wait for explicit user approval** (ensuring
+   `Status: Approved`) before moving to Phase 3.
 
 ### Step 3: Phase 3 & 4 — Implementation ↔ Clean-Code Review Loop
 1. Invoke subagent `sw-implementer` pointing to `docs/sdlc/<feature-slug>/02-design.md`.
