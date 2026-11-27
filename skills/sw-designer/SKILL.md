@@ -36,23 +36,32 @@ at `docs/sdlc/<feature-slug>/02-design.md`.
 3. Identify any contradictions, missing constraints, or technical impossibilities
    in the requirements and surface them immediately.
 
-### Step 2: Architecture & Design Options Proposal (Mandatory Interactive Pause)
-1. Identify the key architectural and design dimensions (e.g., component
-   structure, data storage, sync vs. async, state management, API style,
-   external dependencies, security boundaries).
-2. Always propose **2 to 3 distinct, viable architecture/design options**
+### Step 2: Architecture, Tech Stack & Design Options Proposal (Mandatory Interactive Pause)
+1. Identify the key architectural and technical dimensions:
+   - **Technology Stack & Toolchain**:
+     - *Greenfield / new service or module*: Propose and compare concrete
+       **language, runtime, framework, compiler/build system, package manager,
+       linter/formatter, and test framework** choices.
+     - *Existing (brownfield) repo*: Default to the repository's established
+       stack and toolchain; explicitly propose additions or changes only when
+       requirements justify them.
+   - **Architecture & System Design**: Component structure, data storage,
+     sync vs. async, state management, API style, external dependencies, and
+     security boundaries.
+2. Always propose **2 to 3 distinct, viable architecture & tech-stack options**
    (unless the feature is genuinely trivial and has only one sensible approach,
    in which case explain why). For each option, present:
+   - Proposed tech stack & toolchain (language, framework, compiler/build, test/lint tools)
    - High-level architecture / approach
-   - Pros & Cons (complexity, performance, maintainability, extensibility, cost)
+   - Pros & Cons (complexity, performance, maintainability, ecosystem, build/dev ergonomics, cost)
    - Alignment with existing codebase patterns and `NFR-xxx` targets
    - Your clear **recommendation** and rationale
 3. **Pause and iterate with the user**: Ask the user to select an option, blend
    elements across options, or request another alternative. Keep iterating until
-   the user confirms the chosen architectural direction — **do NOT write the full
-   detailed `02-design.md` before the direction is agreed upon**.
-4. Record the agreed architectural choices and rejected alternatives as
-   `ADR-001`, `ADR-002`, etc. in `02-design.md`.
+   the user confirms the chosen architectural direction and tech stack — **do NOT
+   write the full detailed `02-design.md` before the direction is agreed upon**.
+4. Record the agreed architectural and technology choices (and rejected
+   alternatives) as `ADR-001`, `ADR-002`, etc. in `02-design.md`.
 
 ### Step 3: Author `02-design.md`
 Use the template in [design-template.md](./resources/design-template.md) and

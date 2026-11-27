@@ -24,7 +24,22 @@
 
 ---
 
-## 3. System Architecture
+## 3. Technology Stack & Toolchain
+
+<!-- For greenfield projects/services, specify every chosen tool and version target. For brownfield repos, note existing stack and highlight any new additions. -->
+
+| Layer / Tool | Choice & Version | Status (`Existing` / `New`) | Rationale / ADR |
+| :--- | :--- | :---: | :--- |
+| Language & Runtime | `<e.g., Rust 1.82 / Python 3.12 / TypeScript 5.x>` | `New` | `ADR-001` |
+| Framework / Key Libraries | `<e.g., FastAPI / Axum / React>` | `New` | `ADR-001` |
+| Compiler / Build System | `<e.g., Cargo / CMake / Vite / Bazel>` | `New` | — |
+| Package / Dependency Manager | `<e.g., uv / npm / Cargo>` | `New` | — |
+| Linter / Formatter / Type Check | `<e.g., ruff + mypy / clippy + rustfmt / eslint>` | `New` | — |
+| Test Framework | `<e.g., pytest / vitest / cargo test>` | `New` | — |
+
+---
+
+## 4. System Architecture
 
 ### Component Diagram
 
@@ -55,7 +70,7 @@ sequenceDiagram
 
 ---
 
-## 4. Architecture Decision Records (ADRs)
+## 5. Architecture Decision Records (ADRs)
 
 ### ADR-001: <Decision Title>
 - **Context**: <Why this decision is needed.>
@@ -67,35 +82,35 @@ sequenceDiagram
 
 ---
 
-## 5. Detailed Design
+## 6. Detailed Design
 
-### 5.1 Module & File Breakdown
+### 6.1 Module & File Breakdown
 
 | File / Module Path | Action | Responsibility | Dependencies |
 | :--- | :--- | :--- | :--- |
 | `<path/to/module>` | Create / Modify | <Single clear responsibility> | `<Upstream modules>` |
 
-### 5.2 Interfaces, Contracts & Data Models
+### 6.2 Interfaces, Contracts & Data Models
 
 <Define exact public function signatures, API endpoints, payloads, types, or schemas.>
 
-### 5.3 Error Handling, Edge Cases & Observability
+### 6.3 Error Handling, Edge Cases & Observability
 
 - **Validation & Input Boundaries**: <Where and how inputs are validated>
 - **Failure Modes & Recovery**: <Timeouts, retries, idempotency, graceful degradation>
 - **Logging / Metrics / Tracing**: <Structured events or signals to emit>
 
-### 5.4 Security & NFR Realization
+### 6.4 Security & NFR Realization
 
 - <Concrete controls addressing security, privacy, performance, and reliability NFRs>
 
-### 5.5 Migration & Rollout Considerations (Optional)
+### 6.5 Migration & Rollout Considerations (Optional)
 
 - <Backward compatibility, data/config migrations, or feature flags. Remove if N/A.>
 
 ---
 
-## 6. Implementation Plan
+## 7. Implementation Plan
 
 Ordered tasks for **SW Implementer (`sw-implementer`)**:
 
@@ -106,6 +121,6 @@ Ordered tasks for **SW Implementer (`sw-implementer`)**:
 
 ---
 
-## 7. Open Design Questions / Assumptions
+## 8. Open Design Questions / Assumptions
 
 - [ ] `<Any unresolved technical question or assumption>`
