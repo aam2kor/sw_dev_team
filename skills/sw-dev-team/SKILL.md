@@ -48,16 +48,19 @@ artifacts under `docs/sdlc/<feature-slug>/`.
 
 ### Step 2: Phase 2 — Architecture & Design (`sw-designer`)
 1. Invoke subagent `sw-designer` pointing to `docs/sdlc/<feature-slug>/01-requirements.md`.
-2. **Design Options Loop (Stage 1)**: Relay the 2–3 architecture/design options
-   (with trade-offs and recommendation) proposed by `sw-designer` to the user.
-   Send the user's choice, hybrid direction, or follow-up questions back to the
-   **same** `sw-designer` subagent via `send_message` until the user confirms
-   the architectural direction.
+2. **Decomposition, Concepts & Components Loop (Stage 1)**: Relay the
+   **Functional Decomposition (`SF-xxx`)**, **2–3 Concept / Architecture /
+   Tech-Stack Options** (with trade-offs and recommendation), **Candidate
+   Component & Sub-Component Mapping (`COMP-xxx`)**, and **Maintainability
+   Assessment** proposed by `sw-designer` to the user. Send the user's feedback,
+   chosen direction, or adjustments back to the **same** `sw-designer` subagent
+   via `send_message` until the user explicitly approves Stage 1.
 3. **Detailed Design Loop (Stage 2)**: Once `sw-designer` drafts `02-design.md`
-   for the chosen direction, present the architecture summary, ADRs, and
-   implementation plan + file link to the user. Iterate via `send_message` on
-   any requested refinements and **wait for explicit user approval** (ensuring
-   `Status: Approved`) before moving to Phase 3.
+   for the approved decomposition, concepts, and components, present the design
+   summary, ADRs, maintainability plan, and `TASK-xxx` plan + file link to the
+   user. Iterate via `send_message` on any requested refinements and **wait for
+   explicit user approval** (ensuring `Status: Approved`) before moving to
+   Phase 3.
 
 ### Step 3: Phase 3 & 4 — Implementation ↔ Clean-Code Review Loop
 1. Invoke subagent `sw-implementer` pointing to `docs/sdlc/<feature-slug>/02-design.md`.

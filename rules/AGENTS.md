@@ -25,7 +25,9 @@ Maintain end-to-end traceability across all phases using consistent IDs:
 - `FR-001` — Functional Requirement
 - `NFR-001` — Non-Functional Requirement
 - `AC-001.1` — Acceptance Criterion (linked to `FR-001`)
-- `ADR-001` — Architecture Decision Record
+- `SF-001` — Granular Sub-Functionality (decomposed from `FR`/`NFR`)
+- `COMP-001` (or `COMP-001.1`) — Component / Sub-Component (fulfills `SF-xxx`)
+- `ADR-001` — Architecture / Concept Decision Record
 - `TASK-001` — Implementation Task
 - `CR-001` — Code Review Finding
 - `TC-001` — Test Case (linked to `FR`/`NFR`/`AC`)
